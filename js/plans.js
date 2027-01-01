@@ -1,6 +1,6 @@
-﻿// נתוני תוכניות חשמל – עודכן לאחרונה: יולי 2026
+﻿// נתוני תוכניות חשמל – עודכן לאחרונה: ינואר 2027
 // מקור: kamaze.co.il
-const PLANS_LAST_UPDATED = 'יולי 2026';
+const PLANS_LAST_UPDATED = 'ינואר 2027';
 const PLANS = [
   {
     "id": "iec_base",
@@ -67,13 +67,13 @@ const PLANS = [
     "company": "סלקום אנרג'י",
     "planName": "חוסכים למשפחה פלוס",
     "discountType": "time_of_use",
-    "discountPercent": 18,
-    "discountDays": [0, 1, 2, 3, 4],
-    "discountHoursStart": 20,
-    "discountHoursEnd": 2,
+    "discountPercent": 12,
+    "discountDays": [0, 1, 2, 3, 4, 5, 6],
+    "discountHoursStart": 14,
+    "discountHoursEnd": 20,
     "condition": null,
-    "notes": "הנחה של 18% בימים א'–ה' בין השעות 20:00–02:00 למחרת",
-    "link": "https://www.kamaze.co.il/Companies/82227/Cellcom/electrical-power"
+    "notes": "הנחה של 12% בכל ימות השבוע בין השעות 14:00–20:00. נדרש מונה חכם.",
+    "link": "https://www.kamaze.co.il/Deals/40737/Cellcom/family-plus-discount"
   },
   {
     "id": "cellcom_night",
@@ -100,6 +100,19 @@ const PLANS = [
     "condition": null,
     "notes": "הנחה קבועה של 6% בכל שעות היממה, בכל ימות השבוע",
     "link": "https://www.kamaze.co.il/Companies/82227/Cellcom/electrical-power"
+  },
+  {
+    "id": "cellcom_weekdays",
+    "company": "סלקום אנרג'י",
+    "planName": "חיסכון משתלם",
+    "discountType": "time_of_use",
+    "discountPercent": 7.5,
+    "discountDays": [0, 1, 2, 3, 4],
+    "discountHoursStart": 0,
+    "discountHoursEnd": 24,
+    "condition": null,
+    "notes": "הנחה של 7.5% בימים א'–ה' בכל שעות היממה. ניתן להצטרף גם ללא מונה חכם.",
+    "link": "https://www.kamaze.co.il/Deals/40760/Cellcom/electricity-discount"
   },
   {
     "id": "cellcom_green50",
@@ -167,6 +180,20 @@ const PLANS = [
     "link": "https://www.kamaze.co.il/Companies/82260/Bezeq/electrical-power"
   },
   {
+    "id": "bezeq_weekend",
+    "company": "בזק אנרג'י",
+    "planName": "חוסכים חכם בסופ\"ש",
+    "discountType": "time_of_use",
+    "discountPercent": 25,
+    "discountDays": [5],
+    "discountHoursStart": 12,
+    "discountHoursEnd": 18,
+    "discountEndsNextDay": true,
+    "condition": null,
+    "notes": "הנחה של 25% מיום שישי ב-12:00 עד שבת ב-18:00. נדרש מונה חכם.",
+    "link": "https://www.kamaze.co.il/Deals/40792/Bezeq/weekend-discount"
+  },
+  {
     "id": "superpower_power",
     "company": "סופר פאוור (אלקטרה פאוור)",
     "planName": "מסלול POWER",
@@ -202,8 +229,22 @@ const PLANS = [
     "discountHoursStart": 23,
     "discountHoursEnd": 7,
     "condition": null,
-    "notes": "הנחה של 21% בימים א'–ה' בין השעות 23:00–07:00 – ההנחה הגבוהה ביותר בשוק",
+    "notes": "הנחה של 21% בימים א'–ה' בין השעות 23:00–07:00",
     "link": "https://www.kamaze.co.il/Companies/82471/supergas-electric/electrical-power"
+  },
+  {
+    "id": "superpower_weekend",
+    "company": "סופר פאוור (אלקטרה פאוור)",
+    "planName": "חוסכים בסופ\"ש",
+    "discountType": "time_of_use",
+    "discountPercent": 26,
+    "discountDays": [5],
+    "discountHoursStart": 12,
+    "discountHoursEnd": 18,
+    "discountEndsNextDay": true,
+    "condition": null,
+    "notes": "הנחה של 26% מיום שישי ב-12:00 עד שבת ב-18:00. נדרש מונה חכם.",
+    "link": "https://www.kamaze.co.il/Deals/40798/supergas-electric/weekend-savings"
   },
   {
     "id": "superpower_10x10",
@@ -275,12 +316,12 @@ const PLANS = [
     "company": "פזגז חשמל",
     "planName": "הנחה 24/7",
     "discountType": "fixed",
-    "discountPercent": 5,
+    "discountPercent": 6,
     "discountDays": [],
     "discountHoursStart": null,
     "discountHoursEnd": null,
     "condition": null,
-    "notes": "הנחה של 5% בכל ימות השבוע ובכל שעות היממה",
+    "notes": "הנחה של 6% בכל ימות השבוע ובכל שעות היממה",
     "link": "https://www.kamaze.co.il/Companies/82476/pazgas-electric/electrical-power"
   },
   {
