@@ -326,12 +326,10 @@ function calcPlanCost(readings, plan, tariff) {
   }
 
   if (plan.discountType === 'time_of_use') {
-    // Discount applies only during specific hours on specific days.
-    // Supports windows that cross midnight (e.g. 20:00-02:00) when discountHoursEnd <= discountHoursStart.
     let discountedKwh = 0;
     let normalKwh = 0;
-    const { discountDays, discountHoursStart: hs, discountHoursEnd: he } = plan;
-    const wraps = he <= hs;
+    const { discountDays, discountHoursStart: hs, discountHoursEnd: he, discountEndsNextDay } = plan;
+    const wraps = discountEndsNextDay || he <= hs;
 
     for (const r of readings) {
       const dow = r.date.getDay();   // 0=Sun, 1=Mon, ..., 6=Sat

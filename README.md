@@ -45,9 +45,10 @@ Each plan object has the following shape:
   discountPercent:    number,   // % discount (fallback for tiered plans)
   discountLabel:      string,   // optional display override e.g. "5%–10%" (tiered plans)
   tiers:              Array<{ maxMonthlyAmount: number|null, discountPercent: number }>, // tiered_monthly_amount only
-  discountDays:       number[], // days of week (0=Sun … 6=Sat) for time_of_use plans
+  discountDays:       number[], // start days (0=Sun … 6=Sat) for time_of_use plans
   discountHoursStart: number | null,
-  discountHoursEnd:   number | null,
+  discountHoursEnd:   number | null, // exclusive; 24 means end of the start day
+  discountEndsNextDay: boolean, // optional; true for windows such as Fri 12:00–Sat 18:00
   maxYearlySavings:   number,   // cap in ₪/year (accumulate plans only)
   condition:          string | null,  // eligibility note shown in the UI
   notes:              string,
@@ -64,10 +65,12 @@ Update `PLANS_LAST_UPDATED` (top of `plans.js`) whenever you change rates.
 |----------------------|-------|
 | `none`               | `kwh × tariff` |
 | `fixed`              | `kwh × tariff × (1 − discount%)` |
-| `time_of_use`        | Discount applied only to slots where `day ∈ discountDays` AND `discountHoursStart ≤ hour < discountHoursEnd` |
+| `time_of_use`        | Applies from the start hour on each configured start day up to (but not including) the end hour. Ends on the following day if `discountEndsNextDay` is true or the end hour is at or before the start hour. |
 | `time_of_use_night`  | Discount for `hour ≥ 23` on Sun–Thu **or** `hour < 7` on Mon–Fri (handles midnight crossover) |
 | `accumulate`             | Cashback capped at `maxYearlySavings` per year, pro-rated to the selected period |
 | `tiered_monthly_amount`  | Readings grouped by calendar month; each month's full-month amount (extrapolated from coverage) selects a discount tier from the `tiers` array |
+
+Run the discount regression tests with `node --test`.
 
 ## LocalStorage
 
